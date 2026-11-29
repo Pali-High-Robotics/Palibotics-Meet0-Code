@@ -1,8 +1,7 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.auto;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -11,7 +10,7 @@ import com.qualcomm.robotcore.util.ElapsedTime; // Import the timer class
 import org.firstinspires.ftc.teamcode.lib.RobotConstants;
 
 @Autonomous(name = "AutoShoot", group = "Autonomous")
-public class auto extends LinearOpMode {
+public class ShootAuto extends LinearOpMode {
 
     @Override
     public void runOpMode() {
@@ -46,8 +45,8 @@ public class auto extends LinearOpMode {
 
         if (opModeIsActive()) {
             // 1. Spin up shooter motors to target velocity
-            left.setPower(-RobotConstants.SHOOTER_SPEED);
-            right.setPower(RobotConstants.SHOOTER_SPEED);
+            left.setPower(RobotConstants.SHOOTER_SPEED);
+            right.setPower(-RobotConstants.SHOOTER_SPEED);
 
             // Non-blocking initial spin-up wait (1 second)
             timer.reset();

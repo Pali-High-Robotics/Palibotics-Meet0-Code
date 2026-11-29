@@ -1,10 +1,9 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.teleop;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
@@ -34,6 +33,13 @@ public class Drive extends LinearOpMode {
         Servo flipper = hardwareMap.get(Servo.class, RobotConstants.flipperServo);
         flipper.setDirection(Servo.Direction.FORWARD);
 
+        //pollinator
+        Servo pollinator = hardwareMap.get(Servo.class, RobotConstants.pollinatorServo);
+        pollinator.setDirection(Servo.Direction.FORWARD);
+
+        //blocker
+        Servo blocker = hardwareMap.get(Servo.class, RobotConstants.blockerServo);
+
         //Variables
         double servoPos;
         double drive = 0;
@@ -45,20 +51,29 @@ public class Drive extends LinearOpMode {
         flipper.setPosition(RobotConstants.flipperDownPos);
         boolean isFlipUp = false;
 
+        pollinator.setPosition(RobotConstants.pollinatorInitPos);
+        boolean isPollinating = false;
+
         waitForStart();
 
         while (opModeIsActive() && !isStopRequested()) {
             servoPos = flipper.getPosition();
 
             //Velocity
-            left.setPower(-RobotConstants.SHOOTER_SPEED * gamepad1.left_trigger);
-            right.setPower(RobotConstants.SHOOTER_SPEED * gamepad1.left_trigger);
+            left.setPower(RobotConstants.SHOOTER_SPEED * gamepad1.left_trigger);
+            right.setPower(-RobotConstants.SHOOTER_SPEED * gamepad1.left_trigger);
 
 
-            if(gamepad1.right_bumper) {
+            if (gamepad1.right_bumper) {
                 intake.setPower(RobotConstants.INTAKE_SPEED * gamepad1.right_trigger);
             } else {
                 intake.setPower(RobotConstants.INTAKE_SPEED * -gamepad1.right_trigger);
+            }
+
+            if((gamepad1.right_trigger >= 0.05) || (gamepad1.right_trigger <= -0.05)){
+                blocker.setPosition(RobotConstants.blockerUpPos);
+            } else {
+                blocker.setPosition(RobotConstants.blockerDownPos);
             }
 
             //Setting Velocity to wheels
@@ -77,20 +92,19 @@ public class Drive extends LinearOpMode {
                     flipper.setPosition(RobotConstants.flipperDownPos);
                     isFlipUp = !isFlipUp;
                 } else {
+
                     flipper.setPosition(RobotConstants.flipperUpPos);
                     isFlipUp = !isFlipUp;
                 }
             }
             if (gamepad1.xWasPressed()){
-                timer.reset();
-                flipper.setPosition(RobotConstants.flipperDownDownPos);
-                isFlipUp = false;
-                if(timer.seconds() >=  0.2){
-                    flipper.setPosition(RobotConstants.flipperUpPos);
-                    flipper.setPosition(RobotConstants.flipperDownPos);
-                    isFlipUp = false;
+                if(isPollinating){
+                    pollinator.setPosition(RobotConstants.pollinatorUpPos);
+                    isPollinating = !isPollinating;
+                } else {
+                    pollinator.setPosition(RobotConstants.pollinatorDownPos);
+                    isPollinating = !isPollinating;
                 }
-
             }
 
             telemetry.addData("Shooting Velo Diff", Math.abs(left.getVelocity() - right.getVelocity())); // This will display "Drive Speed_Shoot: 1" on the telemetry

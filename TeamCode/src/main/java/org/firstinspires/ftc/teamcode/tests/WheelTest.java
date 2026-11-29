@@ -1,13 +1,11 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.tests;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.lib.RobotConstants ;
-@TeleOp(name = "WheelTest")
+@TeleOp(name = "WheelTest", group = "Tests")
 public class WheelTest extends LinearOpMode {
     public void runOpMode() {
         DcMotorEx lf = hardwareMap.get(DcMotorEx.class, RobotConstants.lf);
